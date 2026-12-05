@@ -23,8 +23,7 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: "22"
-          cache: "npm"
+          node-version: "20"
 
       - name: Prepare CI log directory
         shell: bash
@@ -35,7 +34,7 @@ jobs:
         run: |
           set -eo pipefail
           echo "FAILED" > .ci-logs/01-install.status
-          npm ci 2>&1 | tee .ci-logs/01-install.log
+          npm install --legacy-peer-deps 2>&1 | tee .ci-logs/01-install.log
           echo "PASSED" > .ci-logs/01-install.status
 
       - name: 2. Lint & Typecheck
