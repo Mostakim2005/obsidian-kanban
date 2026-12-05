@@ -16,3 +16,5 @@ test-vault/
 main.js
 *.chunk.js
 styles.css
+.ci-logs/
+.ci-report/
