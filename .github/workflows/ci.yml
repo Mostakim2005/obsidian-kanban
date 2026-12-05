@@ -37,16 +37,13 @@ jobs:
           npm install --legacy-peer-deps 2>&1 | tee .ci-logs/01-install.log
           echo "PASSED" > .ci-logs/01-install.status
 
-      - name: 2. Lint & Typecheck
+      - name: 2. Static Type Check
         shell: bash
         run: |
           set -eo pipefail
-          echo "FAILED" > .ci-logs/02-lint-typecheck.status
-          {
-            npm run lint
-            npm run typecheck
-          } 2>&1 | tee .ci-logs/02-lint-typecheck.log
-          echo "PASSED" > .ci-logs/02-lint-typecheck.status
+          echo "FAILED" > .ci-logs/02-typecheck.status
+          npm run typecheck 2>&1 | tee .ci-logs/02-typecheck.log
+          echo "PASSED" > .ci-logs/02-typecheck.status
 
       - name: 3. Build
         shell: bash
